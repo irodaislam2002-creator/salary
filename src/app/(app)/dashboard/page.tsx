@@ -1,15 +1,21 @@
-import { SignOutButton } from '@/components/auth/sign-out-button';
-import { requireUser } from '@/lib/session';
+import { LayoutDashboard } from 'lucide-react';
+import { PageHeader } from '@/components/layout/page-header';
+import { Card } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
 
-export default async function DashboardPage() {
-  const user = await requireUser();
+export const metadata = { title: 'Дашборд' };
+
+export default function Page() {
   return (
-    <main className="flex flex-1 flex-col items-start gap-4 p-8">
-      <h1 className="text-2xl font-bold">Дашборд</h1>
-      <p>
-        Вы вошли как {user.name} ({user.email})
-      </p>
-      <SignOutButton />
-    </main>
+    <>
+      <PageHeader title="Дашборд" />
+      <Card>
+        <EmptyState
+          icon={<LayoutDashboard />}
+          title="Раздел в разработке"
+          description="Итоги, расходы по категориям и динамика появятся на Этапе 6."
+        />
+      </Card>
+    </>
   );
 }

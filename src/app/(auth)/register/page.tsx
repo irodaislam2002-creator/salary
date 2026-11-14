@@ -16,13 +16,13 @@ export default function RegisterPage() {
       {googleEnabled && (
         <>
           <GoogleButton next="/dashboard" />
-          <p className="text-center text-sm opacity-60">или</p>
+          <p className="text-muted text-center text-sm">или</p>
         </>
       )}
       <RegisterForm next="/dashboard" />
-      <p className="text-center text-sm">
+      <p className="text-muted text-center text-sm">
         Уже есть аккаунт?{' '}
-        <Link href="/login" className="font-medium underline">
+        <Link href="/login" className="text-accent font-semibold underline underline-offset-4">
           Войти
         </Link>
       </p>

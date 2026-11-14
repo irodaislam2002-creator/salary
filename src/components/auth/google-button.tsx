@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { authClient } from '@/lib/auth-client';
+import { GoogleIcon } from './google-icon';
 
 export function GoogleButton({ next }: { next: string }) {
   const [loading, setLoading] = useState(false);
@@ -18,13 +20,9 @@ export function GoogleButton({ next }: { next: string }) {
   }
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={loading}
-      className="w-full rounded-2xl border px-4 py-3 font-medium disabled:opacity-60"
-    >
+    <Button variant="secondary" size="lg" className="w-full" onClick={onClick} loading={loading}>
+      {!loading && <GoogleIcon className="size-5" />}
       {loading ? 'Переход в Google…' : 'Продолжить с Google'}
-    </button>
+    </Button>
   );
 }

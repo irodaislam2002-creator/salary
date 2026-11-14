@@ -1,26 +1,173 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Токены (design.md §3, §5) ───────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --bg: #e6ecef;
+  --surface: #ecf1f3;
+  --shadow-light: #ffffff;
+  --shadow-dark: #c3cdd3;
+  --text: #12201f;
+  --text-muted: #4b5e5c;
+  --border: #ffffff80;
+  --line: #718481; /* граница полей: ≥ 3:1 к поверхности (WCAG 1.4.11) */
+
+  --accent: #047857;
+  --accent-soft: #10b98126;
+  --on-accent: #ffffff;
+  --income: #0f766e;
+  --income-soft: #14b8a626;
+  --expense: #bb3d0b;
+  --expense-soft: #f9731626;
+  --danger: #b91c1c;
+
+  --neu-raised: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
+  --neu-raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --neu-inset: inset 6px 6px 12px var(--shadow-dark), inset -6px -6px 12px var(--shadow-light);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #181d21;
+  --surface: #1e2428;
+  --shadow-light: #272f35;
+  --shadow-dark: #101417;
+  --text: #e6eeec;
+  --text-muted: #9db0ad;
+  --border: #ffffff14;
+  --line: #6f8480;
+
+  --accent: #34d399;
+  --accent-soft: #34d39926;
+  --on-accent: #04261b;
+  --income: #5eead4;
+  --income-soft: #5eead426;
+  --expense: #fb923c;
+  --expense-soft: #fb923c26;
+  --danger: #f87171;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --color-danger: var(--danger);
+
+  --font-heading: var(--font-manrope), system-ui, sans-serif;
+  --font-body: var(--font-onest), system-ui, sans-serif;
+
+  --radius-field: 16px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────── База ───────── */
+html {
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ───────── Неоморфизм ───────── */
+@utility neu-raised {
+  background: var(--surface);
+  box-shadow: var(--neu-raised);
+}
+@utility neu-raised-sm {
+  background: var(--surface);
+  box-shadow: var(--neu-raised-sm);
+}
+@utility neu-inset {
+  background: var(--surface);
+  box-shadow: var(--neu-inset);
+}
+/* Нажатие: raised → inset */
+@utility neu-press {
+  transition:
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+  &:active:not(:disabled) {
+    box-shadow: var(--neu-inset);
+  }
+}
+
+/* ───────── Стекло (только плавающие слои) ───────── */
+@utility glass {
+  background: color-mix(in srgb, var(--surface) var(--glass-alpha, 55%), transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px -10px rgb(0 0 0 / 0.25);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: color-mix(in srgb, var(--surface) 95%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: color-mix(in srgb, var(--surface) 95%, transparent);
+  }
+}
+
+/* Табличные цифры для сумм */
+@utility amount {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ───────── Движение ───────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────── Анимации появления (150–250ms, ease-out) ───────── */
+@theme inline {
+  --animate-fade-in: fade-in 200ms ease-out;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }

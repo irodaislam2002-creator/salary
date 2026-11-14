@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Field, Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
 import { loginSchema } from '@/lib/validators/auth';
 
@@ -41,46 +43,34 @@ export function LoginForm({ next }: { next: string }) {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-      <label className="flex flex-col gap-1">
-        <span>Email</span>
-        <input
+      <Field label="Email" htmlFor="email" error={errors.email}>
+        <Input
+          id="email"
           name="email"
           type="email"
           autoComplete="email"
-          className="rounded-2xl border px-4 py-3"
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? 'email-error' : undefined}
         />
-        {errors.email && (
-          <span role="alert" className="text-sm text-red-600">
-            {errors.email}
-          </span>
-        )}
-      </label>
-      <label className="flex flex-col gap-1">
-        <span>Пароль</span>
-        <input
+      </Field>
+      <Field label="Пароль" htmlFor="password" error={errors.password}>
+        <Input
+          id="password"
           name="password"
           type="password"
           autoComplete="current-password"
-          className="rounded-2xl border px-4 py-3"
+          aria-invalid={Boolean(errors.password)}
+          aria-describedby={errors.password ? 'password-error' : undefined}
         />
-        {errors.password && (
-          <span role="alert" className="text-sm text-red-600">
-            {errors.password}
-          </span>
-        )}
-      </label>
+      </Field>
       {formError && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-danger text-sm">
           {formError}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-2xl bg-emerald-700 px-4 py-3 font-medium text-white disabled:opacity-60"
-      >
+      <Button type="submit" variant="primary" size="lg" loading={pending}>
         {pending ? 'Вход…' : 'Войти'}
-      </button>
+      </Button>
     </form>
   );
 }
