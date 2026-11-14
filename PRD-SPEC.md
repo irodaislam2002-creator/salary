@@ -190,12 +190,13 @@ id           TEXT PK (cuid2/uuid)
 user_id      TEXT NOT NULL → user.id ON DELETE CASCADE
 type         TEXT NOT NULL CHECK (type IN ('income','expense'))
 name         TEXT NOT NULL                      -- 1..40
+name_key     TEXT NOT NULL                      -- categoryNameKey(name): trim + lowercase('ru'); SQLite lower() не понимает кириллицу
 icon         TEXT NOT NULL                      -- ключ Lucide из курируемого списка
 color        TEXT NOT NULL                      -- hex из палитры
 is_archived  INTEGER NOT NULL DEFAULT 0
 sort_order   INTEGER NOT NULL DEFAULT 0
 created_at   INTEGER NOT NULL
-UNIQUE (user_id, type, lower(name))             -- через индекс по выражению
+UNIQUE (user_id, type, name_key)               -- уникальность без учёта регистра
 INDEX  (user_id, type, is_archived)
 
 // transactions

@@ -1,7 +1,7 @@
-export default function Home() {
-  return (
-    <main className="flex flex-1 items-center justify-center p-8">
-      <h1 className="text-3xl font-bold">Salary</h1>
-    </main>
-  );
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/session';
+
+export default async function Home() {
+  const session = await getSession();
+  redirect(session ? '/dashboard' : '/login');
 }
