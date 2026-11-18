@@ -68,6 +68,8 @@ export const transactions = sqliteTable(
     // Локальная дата пользователя: 'YYYY-MM-DD'
     occurredOn: text('occurred_on').notNull(),
     note: text('note'),
+    // Нормализованная заметка (lowercase 'ru') для поиска без учёта регистра
+    noteKey: text('note_key'),
     createdAt: integer('created_at').notNull().$defaultFn(nowMs),
     updatedAt: integer('updated_at').notNull().$defaultFn(nowMs).$onUpdate(nowMs),
   },

@@ -1,3 +1,5 @@
+import type { Currency } from '@/server/db/schema';
+import type { FormCategory } from '@/server/queries/categories';
 import { AddTransactionProvider, Fab } from './add-transaction';
 import { Brand } from './brand';
 import { Sidebar } from './sidebar';
@@ -7,13 +9,17 @@ import { ThemeToggle } from './theme-toggle';
 /** Каркас приложения: сайдбар (≥ lg), таб-бар (< lg), FAB. */
 export function AppShell({
   user,
+  currency,
+  categories,
   children,
 }: {
   user: { name: string; email: string };
+  currency: Currency;
+  categories: FormCategory[];
   children: React.ReactNode;
 }) {
   return (
-    <AddTransactionProvider>
+    <AddTransactionProvider currency={currency} categories={categories}>
       <div className="mx-auto flex w-full max-w-[1480px] flex-1 gap-6 p-0 lg:p-4">
         <Sidebar user={user} />
         <div className="flex min-w-0 flex-1 flex-col">
