@@ -2,6 +2,7 @@ import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
 import { db } from '../server/db';
+import { deleteUserData } from '../server/db/delete-user-data';
 import { provisionUser } from '../server/db/provision-user';
 import * as schema from '../server/db/schema';
 
@@ -22,6 +23,15 @@ export const auth = betterAuth({
         },
       }
     : {},
+  user: {
+    deleteUser: {
+      enabled: true,
+      // Вызывается после проверки пароля/свежести сессии, но до удаления пользователя
+      beforeDelete: async (user) => {
+        await deleteUserData(db, user.id);
+      },
+    },
+  },
   account: {
     accountLinking: { enabled: true, trustedProviders: ['google'] },
   },
