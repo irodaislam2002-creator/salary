@@ -22,7 +22,7 @@ export default function RegisterPage() {
       <RegisterForm next="/dashboard" />
       <p className="text-muted text-center text-sm">
         Уже есть аккаунт?{' '}
-        <Link href="/login" className="text-accent font-semibold underline underline-offset-4">
+        <Link href="/login" className="text-accent-text font-semibold underline underline-offset-4">
           Войти
         </Link>
       </p>

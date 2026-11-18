@@ -31,7 +31,10 @@ export default async function LoginPage({
       <LoginForm next={target} />
       <p className="text-muted text-center text-sm">
         Нет аккаунта?{' '}
-        <Link href="/register" className="text-accent font-semibold underline underline-offset-4">
+        <Link
+          href="/register"
+          className="text-accent-text font-semibold underline underline-offset-4"
+        >
           Зарегистрироваться
         </Link>
       </p>

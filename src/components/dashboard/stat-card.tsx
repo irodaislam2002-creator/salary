@@ -39,14 +39,13 @@ export function StatCard({
       : `${delta.percent !== null ? `${Math.abs(delta.percent)}%` : formatMoney(Math.abs(delta.diff), currency)}`;
 
   return (
-    <Card className={cn('min-w-0', hero && 'sm:col-span-2 lg:col-span-1')}>
+    <Card className={cn('@container min-w-0', hero && 'sm:col-span-2 lg:col-span-1')}>
       <h2 className="text-muted text-sm font-medium sm:text-base">{label}</h2>
       <p
         className={cn(
           'amount mt-1 font-bold break-words',
-          hero
-            ? 'text-3xl sm:text-4xl lg:text-3xl xl:text-4xl'
-            : 'text-2xl sm:text-3xl lg:text-2xl xl:text-3xl',
+          // размер зависит от ширины самой карточки, чтобы крупные суммы в сумах не переносились
+          hero ? 'text-[clamp(1.375rem,7cqw,2.5rem)]' : 'text-[clamp(1.25rem,6cqw,1.875rem)]',
           tone === 'income' && 'text-income',
           tone === 'expense' && 'text-expense',
         )}

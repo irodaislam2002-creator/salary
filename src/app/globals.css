@@ -16,6 +16,8 @@
   --line: #718481; /* граница полей: ≥ 3:1 к поверхности (WCAG 1.4.11) */
 
   --accent: #047857;
+  /* Акцент для текста на полупрозрачном стекле поверх цветных пятен: контраст ≥ 4.5:1 */
+  --accent-text: #065f46;
   --accent-soft: #10b98126;
   --on-accent: #ffffff;
   --income: #0f766e;
@@ -46,6 +48,7 @@
   --line: #6f8480;
 
   --accent: #34d399;
+  --accent-text: #34d399;
   --accent-soft: #34d39926;
   --on-accent: #04261b;
   --income: #5eead4;
@@ -65,6 +68,7 @@
   --color-muted: var(--text-muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --color-income: var(--income);

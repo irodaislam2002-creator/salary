@@ -86,7 +86,7 @@ export function TransactionList({
 
   return (
     <>
-      <dl className="mb-6 grid grid-cols-3 gap-3 text-center">
+      <dl className="mb-6 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3 sm:text-center">
         <Summary label="Доходы" tone="income" value={formatMoney(totals.income, currency)} />
         <Summary label="Расходы" tone="expense" value={formatMoney(totals.expense, currency)} />
         <Summary
@@ -160,11 +160,11 @@ function Summary({
   tone: 'income' | 'expense' | 'neutral';
 }) {
   return (
-    <div className="neu-raised-sm rounded-field min-w-0 px-2 py-3">
+    <div className="neu-raised-sm rounded-field flex min-w-0 items-baseline justify-between gap-3 px-4 py-3 sm:block sm:px-2">
       <dt className="text-muted text-xs sm:text-sm">{label}</dt>
       <dd
         className={cn(
-          'amount truncate text-sm font-bold sm:text-lg',
+          'amount text-base font-bold break-words sm:truncate sm:text-lg',
           tone === 'income' && 'text-income',
           tone === 'expense' && 'text-expense',
         )}
@@ -244,8 +244,8 @@ function Row({
             if (!moved.current) onEdit();
           }}
           className="flex min-w-0 flex-1 items-center gap-3 text-left"
-          aria-label={`Изменить: ${row.categoryName}, ${formatMoney(signed, currency, { sign: true })}`}
         >
+          <span className="sr-only">Изменить операцию: </span>
           <CategoryBadge icon={row.categoryIcon} color={row.categoryColor} />
           <span className="min-w-0 flex-1">
             <span className="block truncate font-semibold">{row.categoryName}</span>

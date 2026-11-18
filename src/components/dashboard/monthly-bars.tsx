@@ -96,7 +96,7 @@ export function MonthlyBars({
                   tick={{ fill: 'var(--text-muted)', fontSize: 12 }}
                 />
                 <YAxis
-                  width={52}
+                  width={64}
                   tickLine={false}
                   axisLine={false}
                   tick={{ fill: 'var(--text-muted)', fontSize: 12 }}

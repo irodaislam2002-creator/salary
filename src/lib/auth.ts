@@ -6,6 +6,10 @@ import { deleteUserData } from '../server/db/delete-user-data';
 import { provisionUser } from '../server/db/provision-user';
 import * as schema from '../server/db/schema';
 
+// Для E2E: лимит можно отключить флагом, но никогда в production
+const rateLimitEnabled = !(
+  process.env.DISABLE_RATE_LIMIT === '1' && process.env.NODE_ENV !== 'production'
+);
 const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 
 export const auth = betterAuth({
@@ -36,7 +40,7 @@ export const auth = betterAuth({
     accountLinking: { enabled: true, trustedProviders: ['google'] },
   },
   rateLimit: {
-    enabled: true,
+    enabled: rateLimitEnabled,
     storage: 'database',
     window: 60,
     max: 100,
