@@ -22,6 +22,10 @@
   --income-soft: #14b8a626;
   --expense: #bb3d0b;
   --expense-soft: #f9731626;
+  /* Метки графиков (проверены validate_palette: полоса L, насыщенность, CVD, контраст ≥ 3:1) */
+  --chart-income: #0d9488;
+  --chart-expense: #ea580c;
+  --chart-other: #7b8d8a;
   --danger: #b91c1c;
 
   --neu-raised: 8px 8px 18px var(--shadow-dark), -8px -8px 18px var(--shadow-light);
@@ -48,6 +52,9 @@
   --income-soft: #5eead426;
   --expense: #fb923c;
   --expense-soft: #fb923c26;
+  --chart-income: #12a898;
+  --chart-expense: #e8641f;
+  --chart-other: #7f918e;
   --danger: #f87171;
 }
 
